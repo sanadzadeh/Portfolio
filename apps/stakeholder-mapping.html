@@ -737,8 +737,8 @@ function colourFor(v){
 }
 
 function setSignals(items){
-  const coalition = items.length ? Math.round(items.reduce((a,b) => a + (b.alignment * b.influence / 100), 0) / items.length) : 0;
-  const resistance = items.length ? Math.round(items.reduce((a,b) => a + (b.resistance * b.influence / 100), 0) / items.length) : 0;
+  const coalition = items.length ? Math.round(items.reduce((a,b) => a + b.alignment * b.influence, 0) / items.reduce((a,b)=>a+b.influence,0)) : 0;
+  const resistance = items.length ? Math.round(items.reduce((a,b) => a + b.resistance * b.influence, 0) / items.reduce((a,b)=>a+b.influence,0)) : 0;
   const access = items.filter(s => s.influence >= 60).length;
   const debt = items.filter(s => s.stance === "sceptic" || s.stance === "blocker").length;
 
@@ -788,6 +788,7 @@ function renderMap(items){
     btn.style.setProperty("--dot-col", pair[1]);
     btn.innerHTML = `<span>${s.code}</span>`;
     btn.title = `${s.name} · ${stanceLabel(s.stance)} · Influence ${s.influence} · Alignment ${s.alignment}`;
+    btn.disabled = !visible;
     btn.addEventListener("click", () => {
       selectedCode = s.code;
       render();
