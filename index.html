@@ -278,6 +278,8 @@
   :focus-visible { outline: 2px solid var(--gold); outline-offset: -3px; }
   @media (min-width: 601px) and (max-width: 900px) { .tile.wide { grid-column: span 1; } }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } header, .divider, main, .tile { opacity: 1; } }
+  .tile.narrow .tile-title { font-family: 'DM Mono', monospace; font-size: .7rem; color: var(--gold); }
+  @media (min-width: 601px) and (max-width: 900px) { .tile.wide { grid-column: span 2; } }
 </style>
 </head>
 <body>
@@ -294,7 +296,7 @@
     <a class="tile wide" href="apps/forecasting-dashboard.html" data-title="Forecasting Dashboard">
       <div>
         <div class="tile-title">Forecasting Dashboard</div>
-        <div class="tile-desc">Compare demand, capacity and investment scenarios against a baseline to assess planning trade-offs.</div>
+        <div class="tile-desc">Explore supplier adoption, coverage, cost and risk under alternative planning assumptions.</div>
       </div>
       <div class="tile-footer">
         <span class="tile-tag active">Planning · Forecasting</span>
@@ -313,17 +315,6 @@
       </div>
     </a>
 
-    <a class="tile" href="apps/initiative-tracker.html" data-title="Initiative Tracker">
-      <div>
-        <div class="tile-title">Initiative Tracker</div>
-        <div class="tile-desc">Track initiatives by status, ownership, priority and strategic theme for portfolio reporting.</div>
-      </div>
-      <div class="tile-footer">
-        <span class="tile-tag active">Portfolio · Delivery</span>
-        <span class="tile-arrow">↗</span>
-      </div>
-    </a>
-
     <a class="tile" href="apps/deployment-strategy-dashboard.html" data-title="Deployment Strategy">
       <div>
         <div class="tile-title">Deployment Strategy</div>
@@ -338,7 +329,7 @@
     <a class="tile" href="apps/decision-matrix.html" data-title="Decision Matrix">
       <div>
         <div class="tile-title">Decision Matrix</div>
-        <div class="tile-desc">Compare options using weighted criteria and explore how changes in priorities affect the ranking.</div>
+        <div class="tile-desc">Compare regional expansion options using weighted criteria and explore the rationale for the ranking.</div>
       </div>
       <div class="tile-footer">
         <span class="tile-tag active">Decision · Consulting</span>
@@ -346,7 +337,20 @@
       </div>
     </a>
 
-    <a class="tile" href="apps/data-risk-assessment.html" data-title="Data Risk Assessment">
+    <a class="tile" href="apps/initiative-tracker.html" data-title="Initiative Tracker">
+      <div>
+        <div class="tile-title">Initiative Tracker</div>
+        <div class="tile-desc">Track initiatives by status, ownership, priority and strategic theme for portfolio reporting.</div>
+      </div>
+      <div class="tile-footer">
+        <span class="tile-tag active">Portfolio · Delivery</span>
+        <span class="tile-arrow">↗</span>
+      </div>
+    </a>
+
+    <button class="tile narrow" id="moreToggle" type="button" aria-expanded="false"><div class="tile-title">More examples</div></button>
+
+    <a class="tile extra-tile" href="apps/data-risk-assessment.html" data-title="Data Risk Assessment">
       <div>
         <div class="tile-title">Data Risk Assessment</div>
         <div class="tile-desc">Assess and prioritise data risks by likelihood, impact and exposure.</div>
@@ -357,10 +361,10 @@
       </div>
     </a>
 
-    <a class="tile" href="apps/stakeholder-mapping.html" data-title="Stakeholder Mapping Tool">
+    <a class="tile extra-tile" href="apps/stakeholder-mapping.html" data-title="Stakeholder Mapping Tool">
       <div>
         <div class="tile-title">Stakeholder Mapping Tool</div>
-        <div class="tile-desc">Map stakeholders by influence and interest and identify appropriate engagement approaches.</div>
+        <div class="tile-desc">Map stakeholders by influence and alignment and identify appropriate engagement approaches.</div>
       </div>
       <div class="tile-footer">
         <span class="tile-tag active">Engagement · Change</span>
@@ -368,7 +372,7 @@
       </div>
     </a>
 
-    <a class="tile" href="apps/ledger.html" data-title="Ledger">
+    <a class="tile extra-tile" href="apps/ledger.html" data-title="Ledger">
       <div>
         <div class="tile-title">Ledger</div>
         <div class="tile-desc">Explore blockchain, stablecoins, decentralised finance, custody and regulation.</div>
@@ -391,6 +395,13 @@
 </div>
 
 <script>
+  const toggle = document.getElementById("moreToggle");
+  const grid = document.querySelector(".grid");
+  toggle.addEventListener("click", () => {
+    const expanded = grid.classList.toggle("expanded");
+    toggle.setAttribute("aria-expanded", String(expanded));
+    toggle.querySelector(".tile-title").textContent = expanded ? "Fewer examples" : "More examples";
+  });
   // Overlay
   const overlay = document.getElementById("overlay");
   const overlayFrame = document.getElementById("overlayFrame");
