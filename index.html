@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%23141414'/><rect x='2' y='2' width='28' height='28' rx='3' fill='none' stroke='%23c9a96e' stroke-width='2'/><circle cx='16' cy='16' r='8' fill='none' stroke='%23c9a96e' stroke-width='2'/></svg>">
-<title>Khaled Sanad — Portfolio</title>
+<title>Khaled Sanad | Strategy, Analytics &amp; Transformation</title>
+<meta name="description" content="Professional portfolio of interactive examples in strategic planning, investment modelling, analytics, transformation and risk governance.">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -13,8 +14,8 @@
     --surface-hover: #222222;
     --border: rgba(255,255,255,0.07);
     --text: #f5f2ed;
-    --text-sub: rgba(245,242,237,0.45);
-    --text-dim: rgba(245,242,237,0.2);
+    --text-sub: rgba(245,242,237,0.70);
+    --text-dim: rgba(245,242,237,0.5);
     --gold: #c9a96e;
     --gold-dim: rgba(201,169,110,0.12);
   }
@@ -123,7 +124,7 @@
     margin-bottom: 0.6rem;
   }
   .tile-desc {
-    font-size: 0.68rem;
+    font-size: 0.82rem;
     line-height: 1.75;
     color: var(--text-sub);
     flex: 1;
@@ -135,7 +136,7 @@
     align-items: center;
   }
   .tile-tag {
-    font-size: 0.58rem;
+    font-size: 0.70rem;
     letter-spacing: 0.18em;
     text-transform: uppercase;
     color: var(--text-dim);
@@ -267,22 +268,33 @@
     0%,100% { opacity: 1; }
     50% { opacity: 0.15; }
   }
+  header { flex-wrap: wrap; gap: 1.25rem; }
+  .positioning { color: var(--gold); font-size: .85rem; margin-top: .8rem; }
+  .intro { color: var(--text-sub); font-size: .8rem; line-height: 1.6; margin-top: .5rem; max-width: 640px; }
+  .actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+  .tile-desc { font-family: system-ui, sans-serif; }
+  .overlay { visibility: hidden; }
+  .overlay.active { visibility: visible; }
+  :focus-visible { outline: 2px solid var(--gold); outline-offset: -3px; }
+  @media (min-width: 601px) and (max-width: 900px) { .tile.wide { grid-column: span 1; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } header, .divider, main, .tile { opacity: 1; } }
 </style>
 </head>
 <body>
 
 <header>
-  <h1>Khaled Sanad: <em>Portfolio</em></h1>
-  <a class="cv-btn" id="cvBtn" href="cv.html" title="View CV">View CV</a>
+  <div><h1>Khaled Sanad: <em>Portfolio</em></h1>
+  <p class="positioning">Strategy, Analytics &amp; Transformation</p>
+  <p class="intro">Interactive examples of planning, modelling, decision support and governance. Select an example to explore it.</p></div>
+  <nav class="actions" aria-label="Professional profile"><a class="cv-btn" href="https://www.linkedin.com/in/sanad/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a class="cv-btn" id="cvBtn" href="cv.html">View CV</a></nav>
 </header>
 <div class="divider"></div>
 <main>
   <div class="grid">
-
     <a class="tile wide" href="apps/forecasting-dashboard.html" data-title="Forecasting Dashboard">
       <div>
         <div class="tile-title">Forecasting Dashboard</div>
-        <div class="tile-desc">Enterprise planning workspace for demand, capacity, and investment scenarios. Compare baseline and alternative futures with executive-ready visuals and clear planning narratives.</div>
+        <div class="tile-desc">Compare demand, capacity and investment scenarios against a baseline to assess planning trade-offs.</div>
       </div>
       <div class="tile-footer">
         <span class="tile-tag active">Planning · Forecasting</span>
@@ -290,10 +302,32 @@
       </div>
     </a>
 
+    <a class="tile" href="apps/business-case-builder.html" data-title="Business Case Builder">
+      <div>
+        <div class="tile-title">Business Case Builder</div>
+        <div class="tile-desc">Structure a business case around the problem, options, costs, benefits, risks and recommendation.</div>
+      </div>
+      <div class="tile-footer">
+        <span class="tile-tag active">Strategy · Justification</span>
+        <span class="tile-arrow">↗</span>
+      </div>
+    </a>
+
+    <a class="tile" href="apps/initiative-tracker.html" data-title="Initiative Tracker">
+      <div>
+        <div class="tile-title">Initiative Tracker</div>
+        <div class="tile-desc">Track initiatives by status, ownership, priority and strategic theme for portfolio reporting.</div>
+      </div>
+      <div class="tile-footer">
+        <span class="tile-tag active">Portfolio · Delivery</span>
+        <span class="tile-arrow">↗</span>
+      </div>
+    </a>
+
     <a class="tile" href="apps/deployment-strategy-dashboard.html" data-title="Deployment Strategy">
       <div>
         <div class="tile-title">Deployment Strategy</div>
-        <div class="tile-desc">Transformation governance dashboard for tracking workstreams, milestones, risks, budget usage, readiness, and delivery confidence.</div>
+        <div class="tile-desc">Track transformation workstreams, milestones, risks, budget usage and delivery readiness.</div>
       </div>
       <div class="tile-footer">
         <span class="tile-tag active">Programme · Governance</span>
@@ -304,7 +338,7 @@
     <a class="tile" href="apps/decision-matrix.html" data-title="Decision Matrix">
       <div>
         <div class="tile-title">Decision Matrix</div>
-        <div class="tile-desc">Weighted-criteria evaluation tool for high-stakes business choices. Adjust criteria weights and compare options with transparent, explainable scoring.</div>
+        <div class="tile-desc">Compare options using weighted criteria and explore how changes in priorities affect the ranking.</div>
       </div>
       <div class="tile-footer">
         <span class="tile-tag active">Decision · Consulting</span>
@@ -315,7 +349,7 @@
     <a class="tile" href="apps/data-risk-assessment.html" data-title="Data Risk Assessment">
       <div>
         <div class="tile-title">Data Risk Assessment</div>
-        <div class="tile-desc">Structured framework for identifying, scoring, and prioritising data-related risks across a programme or organisation. Maps exposure, likelihood, and impact into a clear governance view.</div>
+        <div class="tile-desc">Assess and prioritise data risks by likelihood, impact and exposure.</div>
       </div>
       <div class="tile-footer">
         <span class="tile-tag active">Risk · Governance</span>
@@ -323,36 +357,10 @@
       </div>
     </a>
 
-    <a class="tile" href="apps/ledger.html" data-title="Ledger">
-      <div>
-        <div class="tile-title">Ledger</div>
-        <div class="tile-desc">Structured explanations of blockchain, DeFi, stablecoins, RWAs, custody, regulation, and the financial systems being rebuilt on top of cryptocurrencies.</div>
-      </div>
-      <div class="tile-footer">
-        <span class="tile-tag active">Reference · Knowledge</span>
-        <span class="tile-arrow">↗</span>
-      </div>
-    </a>
-
-    <button class="tile narrow" id="moreToggle" type="button" aria-expanded="false">
-      <div><div class="tile-title"><span class="blink-dot"></span>..more</div></div>
-    </button>
-
-    <a class="tile extra-tile" href="apps/initiative-tracker.html" data-title="Initiative Tracker">
-      <div>
-        <div class="tile-title">Initiative Tracker</div>
-        <div class="tile-desc">Portfolio view of active initiatives by status, owner, priority, and strategic theme. A one-page governance summary built for leadership review and board reporting.</div>
-      </div>
-      <div class="tile-footer">
-        <span class="tile-tag active">Portfolio · Delivery</span>
-        <span class="tile-arrow">↗</span>
-      </div>
-    </a>
-
-    <a class="tile extra-tile" href="apps/stakeholder-mapping.html" data-title="Stakeholder Mapping Tool">
+    <a class="tile" href="apps/stakeholder-mapping.html" data-title="Stakeholder Mapping Tool">
       <div>
         <div class="tile-title">Stakeholder Mapping Tool</div>
-        <div class="tile-desc">Maps stakeholders by influence and interest, assigns engagement strategies, and produces a clean visual grid — a standard consulting deliverable rebuilt as a browser tool.</div>
+        <div class="tile-desc">Map stakeholders by influence and interest and identify appropriate engagement approaches.</div>
       </div>
       <div class="tile-footer">
         <span class="tile-tag active">Engagement · Change</span>
@@ -360,17 +368,16 @@
       </div>
     </a>
 
-    <a class="tile extra-tile" href="apps/business-case-builder.html" data-title="Business Case Builder">
+    <a class="tile" href="apps/ledger.html" data-title="Ledger">
       <div>
-        <div class="tile-title">Business Case Builder</div>
-        <div class="tile-desc">Structured framework for framing a business case: problem statement, options, costs, benefits, risks, and recommendation — outputting a clean executive summary view.</div>
+        <div class="tile-title">Ledger</div>
+        <div class="tile-desc">Explore blockchain, stablecoins, decentralised finance, custody and regulation.</div>
       </div>
       <div class="tile-footer">
-        <span class="tile-tag active">Strategy · Justification</span>
+        <span class="tile-tag active">Reference · Knowledge</span>
         <span class="tile-arrow">↗</span>
       </div>
     </a>
-
   </div>
 </main>
 
@@ -384,18 +391,6 @@
 </div>
 
 <script>
-  // More/less toggle
-  const toggle = document.getElementById("moreToggle");
-  const grid = document.querySelector(".grid");
-  toggle.addEventListener("click", () => {
-    const expanded = grid.classList.toggle("expanded");
-    toggle.setAttribute("aria-expanded", expanded ? "true" : "false");
-    const titleEl = toggle.querySelector(".tile-title");
-    titleEl.innerHTML = expanded
-      ? '<span class="blink-dot"></span>..less'
-      : '<span class="blink-dot"></span>..more';
-  });
-
   // Overlay
   const overlay = document.getElementById("overlay");
   const overlayFrame = document.getElementById("overlayFrame");
@@ -435,15 +430,15 @@ function openOverlay(href, title) {
   });
 
   overlayClose.addEventListener("click", () => {
-    window.location.href = "index.html";
+    history.back();
   });
 
   window.addEventListener("popstate", () => {
-    if (overlayOpen) window.location.href = "index.html";
+    if (overlayOpen) closeOverlay();
   });
 
   document.addEventListener("keydown", e => {
-    if (e.key === "Escape" && overlayOpen) window.location.href = "index.html";
+    if (e.key === "Escape" && overlayOpen) history.back();
   });
 </script>
 
