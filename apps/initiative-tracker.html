@@ -184,10 +184,10 @@ footer{border-top:1px solid var(--border);padding:1rem 0;margin-top:2rem;color:v
 
   <section class="kpi-grid">
     <article class="kpi"><div class="kpi-label">Initiatives</div><div class="kpi-value" id="kpi-count">12</div><div class="kpi-sub">Filtered programme</div></article>
-    <article class="kpi"><div class="kpi-label">Value at Stake</div><div class="kpi-value" id="kpi-value">$21.4M</div><div class="kpi-sub">Forecast annualised benefit</div></article>
-    <article class="kpi"><div class="kpi-label">Dependency Heat</div><div class="kpi-value" id="kpi-heat">76</div><div class="kpi-sub">Weighted cross-initiative score</div></article>
-    <article class="kpi"><div class="kpi-label">Decision Debt</div><div class="kpi-value" id="kpi-debt">6</div><div class="kpi-sub">Items awaiting direction</div></article>
-    <article class="kpi"><div class="kpi-label">Funding Footprint</div><div class="kpi-value" id="kpi-risk">$5.8M</div><div class="kpi-sub">Filtered programme spend</div></article>
+    <article class="kpi"><div class="kpi-label">Coverage Score</div><div class="kpi-value" id="kpi-value">$21.4M</div><div class="kpi-sub">Mean initiative score / 100</div></article>
+    <article class="kpi"><div class="kpi-label">Dependency Heat</div><div class="kpi-value" id="kpi-heat">76</div><div class="kpi-sub">Mean dependency score / 100</div></article>
+    <article class="kpi"><div class="kpi-label">Decision Debt</div><div class="kpi-value" id="kpi-debt">6</div><div class="kpi-sub">Non-green or critical items</div></article>
+    <article class="kpi"><div class="kpi-label">Funding Footprint</div><div class="kpi-value" id="kpi-risk">$5.8M</div><div class="kpi-sub">Total allocated funding</div></article>
   </section>
 
   <section class="main-grid">
@@ -275,9 +275,9 @@ function updateSignals(items){
   const totalFunding = items.reduce((a,b)=>a+b.funding,0);
   const heat = items.length ? Math.round(items.reduce((a,b)=>a+b.dep,0)/items.length) : 0;
   const debt = items.filter(i=>i.status!=="on"||i.critical).length;
-  const value = items.reduce((a,b)=>a+b.value,0)/10;
+  const value = items.length ? Math.round(items.reduce((a,b)=>a+b.value,0)/items.length) : 0;
   document.getElementById("kpi-count").textContent = items.length;
-  document.getElementById("kpi-value").textContent = `$${value.toFixed(1)}M`;
+  document.getElementById("kpi-value").textContent = String(value);
   document.getElementById("kpi-heat").textContent  = heat;
   document.getElementById("kpi-debt").textContent  = debt;
   document.getElementById("kpi-risk").textContent  = `$${totalFunding.toFixed(1)}M`;
@@ -298,6 +298,7 @@ function renderConstellation(items){
     dot.style.setProperty("--dot-col",colours[i.status][1]);
     dot.innerHTML = `<span class="dot-code">${i.code}</span>`;
     dot.title = `${i.name} · ${statusLabel(i.status)} · Coverage ${i.value} · Strain ${i.strain}`;
+    dot.disabled = !visible;
     dot.addEventListener("click",()=>{ selectedCode=i.code; render(); });
     document.getElementById("constellation").appendChild(dot);
   });
