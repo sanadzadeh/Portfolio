@@ -1269,8 +1269,8 @@ footer{
 
       <div class="kpi-mini">
         <div class="kpi-label">Milestones</div>
-        <div style="font-family:var(--font-serif);font-size:1.9rem;font-weight:300;color:var(--green);line-height:1;">16<span style="font-size:1rem;color:var(--ink-3);">/25</span></div>
-        <div class="kpi-sub" style="margin-top:.35rem;color:var(--red);">4 overdue</div>
+        <div style="font-family:var(--font-serif);font-size:1.9rem;font-weight:300;color:var(--green);line-height:1;"><span id="milestone-done">13</span><span style="font-size:1rem;color:var(--ink-3);" id="milestone-total">/30</span></div>
+        <div class="kpi-sub" style="margin-top:.35rem;color:var(--red);" id="milestone-overdue">0 overdue</div>
       </div>
 
       <div class="kpi-mini">
@@ -1281,7 +1281,7 @@ footer{
       </div>
 
       <div class="kpi-mini">
-        <div class="kpi-label">Open Risks</div>
+        <div class="kpi-label">Risk Register</div>
         <div class="kpi-val red">8</div>
         <div style="display:flex;gap:4px;margin-top:.4rem;flex-wrap:wrap;">
           <span class="chip critical">3 High</span>
@@ -1459,7 +1459,7 @@ footer{
   </div>
 
   <div class="card">
-    <div class="card-title">Monthly Burn</div>
+    <div class="card-title">Monthly Burn (illustrative subset)</div>
     <div id="burn-chart" style="display:flex;align-items:flex-end;gap:4px;height:80px;margin-top:.5rem;"></div>
     <div id="burn-labels" style="display:flex;gap:0;margin-top:.5rem;"></div>
   </div>
@@ -1637,6 +1637,10 @@ const GATE_CHECKLIST = [
   {item:"Limited rollout approved",done:false,critical:true}
 ];
 
+const allMilestones = WORKSTREAMS.flatMap(w=>w.milestones);
+document.getElementById("milestone-done").textContent = allMilestones.filter(m=>m.done).length;
+document.getElementById("milestone-total").textContent = "/"+allMilestones.length;
+document.getElementById("milestone-overdue").textContent = allMilestones.filter(m=>!m.done && new Date(m.date)<new Date("2025-06-30")).length+" overdue";
 const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const BURN_BY_MONTH = [420,560,690,760,880,930,0,0,0,0,0,0];
 
@@ -1771,7 +1775,7 @@ WORKSTREAMS.forEach(ws => {
 
 const ovMs = document.getElementById("ov-milestones");
 
-WORKSTREAMS.flatMap(ws => ws.milestones.filter(m => !m.done)).slice(0,7).forEach(m => {
+WORKSTREAMS.flatMap(ws => ws.milestones.filter(m => !m.done)).sort((a,b)=>new Date(a.date)-new Date(b.date)).slice(0,7).forEach(m => {
   const el = document.createElement("div");
   el.style.cssText = "display:flex;align-items:center;gap:.75rem;padding:.55rem 0;border-bottom:1px solid var(--border-soft);font-size:.86rem;";
   el.innerHTML = `
