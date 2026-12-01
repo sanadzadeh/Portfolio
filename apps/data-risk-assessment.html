@@ -181,7 +181,7 @@ footer{border-top:1px solid var(--border);padding:1rem 2rem;display:flex;justify
     <div class="panel">
       <div class="eyebrow">Platform Data Risk</div>
       <h1 class="section-title">Data &amp; Evidence Risk — Critical Minerals Tracing.</h1>
-      <p class="section-sub">Evidence integrity, oracle inputs, residency, and access governance risks. Click any domain bullet or heatmap dot to explore.</p>
+      <p class="section-sub">Evidence integrity, oracle inputs, residency, and access governance risks. Expand a domain or hover over a heatmap dot to explore illustrative risk ratings.</p>
       <a class="jump-btn" href="#recommendation" style="display:inline-block;margin-top:.75rem">Recommended Action ↓</a>
     </div>
     <div class="panel">
@@ -197,8 +197,8 @@ footer{border-top:1px solid var(--border);padding:1rem 2rem;display:flex;justify
   </section>
 
   <section class="kpi-grid">
-    <div class="kpi"><div class="kpi-label">Overall Risk</div><div class="kpi-value amber">71</div><div class="kpi-sub">Weighted score out of 100</div></div>
-    <div class="kpi"><div class="kpi-label">Critical Findings</div><div class="kpi-value amber">5</div><div class="kpi-sub">Require executive ownership</div></div>
+    <div class="kpi"><div class="kpi-label">Overall Risk</div><div class="kpi-value amber">71</div><div class="kpi-sub">Illustrative assessment score / 100</div></div>
+    <div class="kpi"><div class="kpi-label">Critical Findings</div><div class="kpi-value amber">5</div><div class="kpi-sub">Illustrative assessment findings</div></div>
     <div class="kpi"><div class="kpi-label">Control Coverage</div><div class="kpi-value blue">58%</div><div class="kpi-sub">Mapped to target state</div></div>
     <div class="kpi"><div class="kpi-label">Remediation Window</div><div class="kpi-value green">45d</div><div class="kpi-sub">Priority uplift horizon</div></div>
   </section>
@@ -207,10 +207,10 @@ footer{border-top:1px solid var(--border);padding:1rem 2rem;display:flex;justify
     <div class="panel-inner">
       <div class="section-label-sm">Likelihood × Impact — hover dot for detail</div>
       <div class="matrix" id="risk-matrix"></div>
-      <div class="axis-note"><span>Low →</span><span>← High</span></div>
+      <div class="axis-note"><span>Likelihood: 1 (low)</span><span>5 (high); impact increases upwards</span></div>
     </div>
     <div class="panel-inner">
-      <div class="section-label-interactive"><span class="blink-ind"></span>Domain Exposure vs Control — click to expand</div>
+      <div class="section-label-interactive"><span class="blink-ind"></span>Domain Exposure and Control Coverage — click to expand</div>
       <div class="bullet-list" id="bullet-list"></div>
     </div>
   </div>
@@ -359,8 +359,8 @@ document.addEventListener("mousemove",e=>{ if(tt.classList.contains("show")) mov
 const RISKS = [
   {x:5,y:5,label:"Evidence quality",score:94,desc:"Incorrect attestations anchored permanently — no correction path.",color:"var(--red)",action:"Pre-submission schema validation before anchoring. Cross-reference against mine identifier and certification registries. Pass rate below 88% triggers governance escalation."},
   {x:4,y:4,label:"Immutability vs erasure",score:78,desc:"GDPR erasure rights conflict with blockchain immutability.",color:"var(--red)",action:"Off-chain personal data with on-chain hashes. Design authority review with legal sign-off before EU go-live."},
-  {x:2,y:5,label:"Oracle integrity",score:62,desc:"Inaccurate external data feeds become permanent immutable records.",color:"var(--amber)",action:"Anomaly detection on submission patterns. Source diversity for high-value attestations. Oracle incident playbook before EU go-live."},
-  {x:3,y:3,label:"Data residency",score:58,desc:"Conflicting storage and transfer obligations across five jurisdictions.",color:"var(--amber)",action:"Jurisdictional architecture decision before Phase 2. Legal review of SCCs and adequacy decisions by Q3 FY26."},
+  {x:4,y:5,label:"Oracle integrity",score:62,desc:"Inaccurate external data feeds become permanent immutable records.",color:"var(--amber)",action:"Anomaly detection on submission patterns. Source diversity for high-value attestations. Oracle incident playbook before EU go-live."},
+  {x:3,y:5,label:"Data residency",score:58,desc:"Conflicting storage and transfer obligations across five jurisdictions.",color:"var(--amber)",action:"Jurisdictional architecture decision before Phase 2. Legal review of SCCs and adequacy decisions by Q3 FY26."},
   {x:4,y:2,label:"Access governance",score:52,desc:"Role profiles allow broader access than operational workflows require.",color:"var(--amber)",action:"Role review against least-privilege within 30 days. High-risk query alerting. Segregate evidence validation from audit reporting."},
   {x:2,y:3,label:"Evidence lineage",score:46,desc:"Transformation pathway from submission to anchored record not fully auditable.",color:"var(--green)",action:"End-to-end lineage documentation for all transformation stages. Any record traceable to raw submission within minutes."},
   {x:5,y:1,label:"Vendor sharing",score:38,desc:"Cloud providers and integration partners introduce uncontrolled retention risks.",color:"var(--green)",action:"DPA review for all third-party vendors within 60 days. Minimum deletion requirements in all new and renewed contracts."},
@@ -444,11 +444,11 @@ DOMAINS.forEach((d,i)=>{
     </div>
     <div class="bullet-track">
       <div class="b-band-danger"></div><div class="b-band-caution"></div><div class="b-band-ok"></div>
-      <div class="b-bar" style="width:${d.exposure}%;background:${d.color}"></div>
+      <div class="b-bar" style="width:${d.control}%;background:${d.control>=75?'var(--green)':d.control>=50?'var(--amber)':'var(--red)'}"></div>
       <div class="b-marker" style="left:${d.target}%"></div>
     </div>
     <div class="bullet-footer">
-      <span>Danger · Caution · Safe</span>
+      <span>Control coverage · target marker</span>
       <span style="color:${gapColor}">gap ${gap>0?"+"+gap:gap}pp</span>
     </div>
     <div class="bullet-expand">
