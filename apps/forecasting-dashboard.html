@@ -1156,7 +1156,7 @@ function updateDashboard(){
 
   // Risk — reactive to confidence
   const riskEl = document.getElementById("kpi-risk");
-  const riskLabel = confidence >= 78 ? "Low–Medium" : confidence >= 60 ? "Medium" : confidence >= 42 ? "Medium–High" : "High";
+  const riskLabel = confidence >= 85 ? "Low–Medium" : confidence >= 70 ? "Medium" : confidence >= 55 ? "Medium–High" : "High";
   riskEl.textContent = riskLabel;
   riskEl.className = "kpi-value " + (riskLabel==="Low–Medium"?"green":riskLabel==="Medium"?"amber":"red");
   document.getElementById("kpi-risk-sub").textContent = sc.riskSub;
@@ -1337,15 +1337,17 @@ function drawSankey(onb, evg, ver, exc){
   html += ribbon(x0, srcY, onbH, x1, onbY, onbH, "#6b8fa8", 0.48);
   html += ribbon(x0, srcY, evgH, x1, evgY, evgH, "#c49a55", 0.38);
   // Onboarded → Verified
-  html += ribbon(x1, onbY, onbH, x2, verY, verH, "#5f9a78", 0.46);
+  html += ribbon(x1, onbY, verH, x2, verY, verH, "#5f9a78", 0.46);
+  const failedH = Math.max(0, onbN-verN)*scale;
+  if(failedH) html += ribbon(x1, onbY+verH, failedH, x2, excY-evgH, failedH, "#b4685d", 0.42);
   html += ribbon(x2, verY, verH, x3, verY, verH, "#5f9a78", 0.40);
   // Not-onboarded → Exceptions
-  html += ribbon(x1, evgY, evgH, x2, excY, excH, "#b4685d", 0.42);
+  html += ribbon(x1, evgY, evgH, x2, excY+Math.max(0,onbN-verN)*scale, evgH, "#b4685d", 0.42);
   html += ribbon(x2, excY, excH, x3, excY, excH, "#b4685d", 0.36);
 
   // Right-edge labels
   html += `<text x="${x3+4}" y="${verY+4}" font-family="DM Mono" font-size="9" fill="rgba(245,242,237,0.45)">Verified</text>`;
-  html += `<text x="${x3+4}" y="${excY+4}" font-family="DM Mono" font-size="9" fill="rgba(245,242,237,0.45)">Exceptions</text>`;
+  html += `<text x="${x3+4}" y="${excY+4}" font-family="DM Mono" font-size="9" fill="rgba(245,242,237,0.45)">Unverified</text>`;
   // Mid labels
   html += `<text x="${x1+4}" y="${onbY - onbH - 5}" font-family="DM Mono" font-size="9" fill="rgba(245,242,237,0.32)">Onboarded</text>`;
   html += `<text x="${x1+4}" y="${evgY + evgH + 12}" font-family="DM Mono" font-size="9" fill="rgba(245,242,237,0.32)">Not onboarded</text>`;
