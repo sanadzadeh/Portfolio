@@ -159,7 +159,7 @@
   <div class="recommendation-strip">
     <span class="recommendation-name">AU-First Rollout</span>
     <span class="recommendation-label">is the recommended option</span>
-    <span class="recommendation-score">76.4 <span>/ 100</span></span>
+    <span class="recommendation-score">81.8 <span>/ 100</span></span>
     <a class="details-link" href="#rec-detail">Details ↓</a>
   </div>
 
@@ -189,7 +189,7 @@
   <div class="results-grid" id="results-grid"></div>
 
   <div class="eyebrow" style="margin-top:2rem">Scoring Matrix</div>
-  <p class="section-sub" style="margin-bottom:1rem">Raw score 1–10 per criterion. Weighted score = raw × (weight / 10).</p>
+  <p class="section-sub" style="margin-bottom:1rem">Illustrative scores, 1–10 per criterion; higher is more favourable for every criterion. Weighted score = raw × (weight / 10).</p>
   <div class="matrix-wrap">
     <table id="matrix-table">
       <thead>
@@ -248,9 +248,9 @@
 const CRITERIA = [
   {name:"Regulatory Readiness",  weight:25, desc:"Clarity of regulatory framework and evidence schema acceptance likelihood"},
   {name:"Supplier Density",      weight:22, desc:"Volume and quality of addressable suppliers in the target jurisdiction"},
-  {name:"Implementation Risk",   weight:18, desc:"Platform complexity, integration effort, and onboarding friction"},
+  {name:"Implementation Feasibility",   weight:18, desc:"Platform complexity, integration effort, and onboarding friction"},
   {name:"Strategic Value",       weight:15, desc:"Revenue potential, enterprise customer demand, and long-term market position"},
-  {name:"Political Risk",        weight:12, desc:"Geopolitical stability, export policy volatility, and regulatory change risk"},
+  {name:"Political Stability",        weight:12, desc:"Geopolitical stability, export policy volatility, and regulatory change risk"},
   {name:"Time to Value",         weight:8,  desc:"Speed from contract to first verified provenance record and enterprise contract"},
 ];
 
@@ -342,6 +342,8 @@ ranked.forEach((o,i)=>{
 
 // Rec text
 const winner = ranked[0], runnerup = ranked[1];
+document.querySelector('.recommendation-name').textContent = winner.name;
+document.querySelector('.recommendation-score').innerHTML = `${winner.total} <span>/ 100</span>`;
 const gap = (winner.total-runnerup.total).toFixed(1);
 document.getElementById("rec-text").innerHTML = `
   <strong>${winner.name}</strong> is the recommended Phase 2 entry point with a weighted score of <strong>${winner.total} / 100</strong> — a margin of <strong>${gap} points</strong> over the next-ranked option.
